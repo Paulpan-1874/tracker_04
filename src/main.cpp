@@ -10,6 +10,7 @@ String longitude = ""; // 经度
 String height = ""; // 高度
 String latitude = ""; // 纬度
 String url = "httpbin.org/post"; // 服务器URL
+int port = 80; // 服务器端口
 
 // ******************** 功能函数 ********************
 // 获取IMEI号
@@ -87,7 +88,7 @@ void getLocation() {
 // 发送数据到服务器
 void sendDataToServer(String data) {
   sendATCommand("AT$HTTPOPEN","打开HTTP连接");
-  sendATCommand("AT$HTTPPARA=" + url + ",80","设置POST请求参数");
+  sendATCommand("AT$HTTPPARA=" + url + "," + port + ",","设置POST请求参数");
   // 设置请求头
   sendATCommand("AT$HTTPRQH=Content-Length:," + String(data.length()),"设置请求头");
   // 设置请求体
