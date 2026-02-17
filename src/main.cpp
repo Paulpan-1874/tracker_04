@@ -90,6 +90,7 @@ void sendDataToServer(String data) {
   sendATCommand("AT$HTTPOPEN","打开HTTP连接");
   sendATCommand("AT$HTTPPARA=" + url + "," + port + ",","设置POST请求参数");
   // 设置请求头
+  sendATCommand("AT$HTTPRQH=Content-Type,text/plain","设置请求头");
   sendATCommand("AT$HTTPRQH=Content-Length:," + String(data.length()),"设置请求头");
   // 设置请求体
   sendATCommand("AT$HTTPDATAEX=" + String(data.length()) + "," + data,"设置请求体");
